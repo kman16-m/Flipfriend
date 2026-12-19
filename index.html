@@ -339,6 +339,16 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
 #editorMain .canvas-stage-frame{min-width:0}
 
 .library-section{margin:34px auto 42px;max-width:1180px;padding:30px;background:linear-gradient(135deg,#fff 0%,#f4f1ff 52%,#effbf8 100%);border:1px solid #e4e5f4;border-radius:24px;box-shadow:0 12px 35px rgba(48,57,105,.07)}.library-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.library-heading h2{font-size:clamp(25px,3vw,36px);margin:8px 0;color:#293451;letter-spacing:-1px}.library-heading h2 span{color:#7662cb}.library-heading p{margin:0;color:#71809b}.library-refresh{border:1px solid #ddd6ff;background:#fff;color:#6555b5;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.library-card{background:#fff;border:1px solid #e4e8f3;border-radius:17px;padding:12px;box-shadow:0 5px 16px rgba(43,55,90,.06);min-width:0}.library-thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f7f8fc;border-radius:11px;display:block}.library-card h3{font-size:15px;margin:11px 2px 4px;color:#293451;overflow-wrap:anywhere}.library-meta{font-size:11px;color:#8490a7;margin:0 2px 10px}.library-actions{display:flex;gap:7px}.library-actions button{flex:1;border:0;border-radius:9px;padding:8px 6px;font-size:12px;font-weight:700;cursor:pointer;background:#eeeaff;color:#6555b5}.library-actions button.delete{background:#fff0f0;color:#bd5964}.library-empty{display:none;text-align:center;padding:26px 12px;color:#7b86a0;background:#ffffffa8;border-radius:14px}@media(max-width:600px){.library-section{padding:18px;margin:22px 12px}.library-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Quick animation controls in the drawing-tools sidebar */
+#editorMain .side-quick-actions{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:9px}
+#editorMain .side-actions-title{font-size:10px;font-weight:900;letter-spacing:1.1px;color:#8290a8;margin-bottom:2px}
+#editorMain .side-quick-actions button{width:100%;padding:12px 10px;border:0;border-radius:11px;font-weight:850;font-size:13px;cursor:pointer}
+#editorMain .side-add-frame{background:#e7f8f3;color:#087d70}
+#editorMain .side-play{background:linear-gradient(135deg,#7464d8,#927be8);color:#fff}
+#editorMain .side-quick-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
+@media(max-width:700px){#editorMain .side-quick-actions{grid-template-columns:1fr 1fr;gap:7px}#editorMain .side-actions-title{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -583,6 +593,11 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
    <button data-tool="line"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-line"/></svg><span>Line</span></button>
    <button data-tool="rect"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/></svg><span>Rectangle</span></button>
    <button data-tool="circle"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button>
+  </div>
+  <div class="side-quick-actions">
+   <div class="side-actions-title">QUICK ACTIONS</div>
+   <button type="button" class="side-add-frame" id="sideAddFrame">＋ Add frame</button>
+   <button type="button" class="side-play" id="sidePlay">▶ Play animation</button>
   </div>
  </aside>
  <section class="workspace">
@@ -994,6 +1009,10 @@ $('applyBackground').onclick=()=>{
  frames=frames.map(frame=>{const out=document.createElement('canvas');out.width=W;out.height=H;const x=out.getContext('2d');x.drawImage(bg,0,0);const art=clone(frame),a=art.getContext('2d'),im=a.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){if(d[i]>248&&d[i+1]>248&&d[i+2]>248)d[i+3]=0}a.putImageData(im,0,0);x.drawImage(art,0,0);return out});
  refresh();$('backgroundStatus').textContent='Background applied to all '+frames.length+' frames!';
 };
+$('sideAddFrame').onclick=()=>$('addBtn').click();
+$('sidePlay').onclick=()=>$('playBtn').click();
+$('playBtn').addEventListener('click',()=>{$('sidePlay').textContent=playing?'Ⅱ Pause animation':'▶ Play animation'});
+$('stopBtn').addEventListener('click',()=>{$('sidePlay').textContent='▶ Play animation'});
 $('openBackgroundMaker').onclick=showBackgroundMaker;
 $('backgroundHome').onclick=showHome;
 
