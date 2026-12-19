@@ -349,6 +349,159 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
 #editorMain .side-play{background:linear-gradient(135deg,#7464d8,#927be8);color:#fff}
 #editorMain .side-quick-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
 @media(max-width:700px){#editorMain .side-quick-actions{grid-template-columns:1fr 1fr;gap:7px}#editorMain .side-actions-title{grid-column:1/-1}}
+
+
+/* Phone-friendly layout: keep every editor control usable on narrow screens */
+@media (max-width: 600px) {
+  html, body { max-width:100%; overflow-x:hidden; }
+  header { position:relative; padding:8px 10px; align-items:center; flex-wrap:wrap; }
+  header .row { display:flex; flex-wrap:wrap; gap:6px; max-width:100%; }
+  header .row button { padding:8px 9px; font-size:11px; }
+  .brand-logo { width:112px; height:48px; }
+  main#editorMain {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:9px !important;
+    width:auto !important;
+    max-width:100% !important;
+    margin:8px 0 !important;
+    padding:0 8px !important;
+  }
+  #editorMain > .tools {
+    width:auto !important;
+    min-width:0 !important;
+    padding:10px !important;
+    gap:8px !important;
+  }
+  #editorMain .tools-heading { padding:0 2px; }
+  #editorMain .tool-grid {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:6px !important;
+  }
+  #editorMain .tools .tool-grid button {
+    min-width:0 !important;
+    min-height:54px !important;
+    padding:7px 3px !important;
+    font-size:10px !important;
+    text-align:center !important;
+    overflow-wrap:anywhere;
+  }
+  #editorMain .side-quick-actions {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:7px !important;
+    margin-top:8px !important;
+    padding-top:9px !important;
+  }
+  #editorMain .side-quick-actions > div:first-child { grid-column:1/-1; }
+  #editorMain .side-quick-actions button {
+    min-width:0 !important;
+    padding:10px 5px !important;
+    font-size:11px !important;
+  }
+  #editorMain .workspace {
+    width:100% !important;
+    min-width:0 !important;
+    gap:6px !important;
+  }
+  #editorMain .workspace > .panel:first-child {
+    padding:10px !important;
+    border-radius:12px !important;
+  }
+  #editorMain .workspace > .panel:first-child .row.between {
+    align-items:flex-start;
+    gap:7px;
+  }
+  #editorMain .workspace > .panel:first-child .small {
+    font-size:10px;
+    line-height:1.35;
+  }
+  #editorMain #timeline {
+    gap:6px !important;
+    margin-top:8px !important;
+    padding:2px 1px 5px !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #editorMain #timeline .frame {
+    flex:0 0 76px !important;
+    padding:4px !important;
+  }
+  #editorMain .workspace > .panel:first-child > .row:last-child {
+    gap:5px;
+  }
+  #editorMain .workspace > .panel:first-child > .row:last-child button {
+    flex:1 1 calc(50% - 5px);
+    min-width:0;
+    padding:8px 4px;
+    font-size:10px;
+  }
+  #editorMain .canvas-panel { border-radius:13px !important; }
+  #editorMain .canvas-project-bar { padding:10px !important; }
+  #editorMain .canvas-project-bar .topline { gap:6px; }
+  #editorMain .canvas-project-bar #projectName {
+    width:min(190px,100%) !important;
+    max-width:100%;
+    font-size:14px !important;
+  }
+  #editorMain .canvas-wrap {
+    margin:0 5px !important;
+    padding:6px !important;
+    border-radius:10px !important;
+  }
+  #editorMain .canvas-stage-frame {
+    width:100% !important;
+    min-width:0 !important;
+    padding:5px !important;
+    border-radius:8px !important;
+  }
+  #editorMain .canvas-stage-top { height:12px; }
+  #editorMain .canvas-wrap canvas {
+    display:block;
+    width:100% !important;
+    height:auto !important;
+    aspect-ratio:16/9 !important;
+    max-width:100%;
+  }
+  #editorMain .canvas-footer {
+    padding:8px 10px !important;
+    gap:6px !important;
+  }
+  #editorMain .canvas-footer button {
+    padding:7px 9px !important;
+    font-size:10px !important;
+  }
+  #editorMain .bottom-drawing-controls {
+    grid-template-columns:minmax(0,1fr) !important;
+    padding:10px !important;
+    gap:0 !important;
+  }
+  #editorMain .bottom-control,
+  #editorMain .bottom-control:first-child,
+  #editorMain .bottom-control+.bottom-control {
+    padding:10px 3px !important;
+    border-left:0 !important;
+  }
+  #editorMain .bottom-control+.bottom-control {
+    border-top:1px solid #e2e7f0 !important;
+  }
+  #editorMain .bottom-control .palette {
+    grid-template-columns:repeat(9,minmax(0,1fr)) !important;
+    gap:6px 3px !important;
+  }
+  #editorMain .bottom-control .swatch {
+    width:21px !important;
+    height:21px !important;
+    min-width:21px !important;
+    min-height:21px !important;
+  }
+}
+@media (max-width:380px) {
+  #editorMain .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  #editorMain .canvas-size-pill { white-space:normal !important; }
+  #editorMain .bottom-control .palette { grid-template-columns:repeat(7,minmax(0,1fr)) !important; }
+}
+
 </style>
 </head>
 <body>
