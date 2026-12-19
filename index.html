@@ -48,9 +48,9 @@ main{max-width:1250px;margin:20px auto;padding:0 16px;display:grid;grid-template
 
 label{font-size:12px;font-weight:750;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--teal)}input[type=color]{width:40px;height:34px;border:0;background:none}
 .palette{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.swatch{width:25px;height:25px;padding:0;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ccd3dc}.swatch.active{box-shadow:0 0 0 2px var(--teal)}
-.workspace{display:flex;flex-direction:column;gap:15px;min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.topline input{font:inherit;font-weight:750;border:0;outline:0;width:min(300px,100%);padding:6px;background:transparent}
+.workspace{display:flex;flex-direction:column;gap:4px;min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.topline input{font:inherit;font-weight:750;border:0;outline:0;width:min(300px,100%);padding:6px;background:transparent}
 .canvas-wrap{background:#e9eef4;border-radius:12px;padding:12px;display:flex;justify-content:center}.canvas-wrap canvas{display:block;width:min(100%,800px);height:auto;aspect-ratio:4/3;background:white;border-radius:5px;touch-action:none;cursor:crosshair}
-.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.timeline{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}.frame{flex:0 0 105px;padding:5px;border:2px solid var(--line);border-radius:10px}.frame.active{border-color:var(--teal);box-shadow:0 0 0 2px #13a99522}.effect-choice.active{border:2px solid var(--teal);background:#e9fbf7;box-shadow:0 0 0 2px #13a99518}.frame canvas{width:100%;display:block;aspect-ratio:4/3;background:white}.frame span{display:block;text-align:center;font-size:12px;font-weight:700;padding:4px 0 1px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.timeline{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 3px}.frame{flex:0 0 105px;padding:5px;border:2px solid var(--line);border-radius:10px}.frame.active{border-color:var(--teal);box-shadow:0 0 0 2px #13a99522}.effect-choice.active{border:2px solid var(--teal);background:#e9fbf7;box-shadow:0 0 0 2px #13a99518}.frame canvas{width:100%;display:block;aspect-ratio:4/3;background:white}.frame span{display:block;text-align:center;font-size:12px;font-weight:700;padding:4px 0 1px}
 .small{font-size:12px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:13px 0}.status{color:#087d70;font-size:12px;min-height:18px}
 @media(max-width:720px){main{grid-template-columns:1fr}.tools{display:grid;grid-template-columns:repeat(3,1fr)}.tools h3,.tools label,.tools .palette,.tools .rangebox{grid-column:1/-1}.tools button{font-size:13px;text-align:center;padding:8px 4px}header{padding:12px}.brand h1{font-size:19px}}
 
@@ -601,6 +601,11 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
   </div>
  </aside>
  <section class="workspace">
+  <div class="panel">
+   <div class="row between"><div><b>🎬 Frame timeline</b><div class="small">Each frame is one drawing. No set frame limit — add as many as you want!</div></div><button class="primary" id="addBtn">＋ Add frame</button></div>
+   <div class="timeline" id="timeline" style="margin-top:12px"></div>
+   <div class="row"><button id="duplicateBtn">▣ Duplicate</button><button id="deleteBtn">🗑 Delete</button><button id="prevBtn">← Previous</button><button id="nextBtn">Next →</button></div>
+  </div>
   <div class="panel canvas-panel">
    <div class="canvas-project-bar">
     <div class="topline"><div><label>PROJECT NAME</label><br><input id="projectName" value="My first animation" maxlength="60"></div><div class="canvas-size-pill"><span class="canvas-live-dot"></span> 640 × 360 <span class="canvas-pill-divider"></span><b id="frameCount">1 frame</b></div></div>
@@ -631,11 +636,6 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
     <label class="bottom-check"><input id="onion" type="checkbox" checked> Onion skin</label>
     <small>Shows your last frame faintly behind the current one.</small>
    </section>
-  </div>
-  <div class="panel">
-   <div class="row between"><div><b>🎬 Frame timeline</b><div class="small">Each frame is one drawing. No set frame limit — add as many as you want!</div></div><button class="primary" id="addBtn">＋ Add frame</button></div>
-   <div class="timeline" id="timeline" style="margin-top:12px"></div>
-   <div class="row"><button id="duplicateBtn">▣ Duplicate</button><button id="deleteBtn">🗑 Delete</button><button id="prevBtn">← Previous</button><button id="nextBtn">Next →</button></div>
   </div>
   <div class="panel">
    <div class="row between"><div><b>▶ Animation playback</b><div class="small">Watch your drawings come to life.</div></div><div class="row"><button class="primary" id="playBtn">▶ Play</button><button id="stopBtn">■ Stop</button></div></div>
