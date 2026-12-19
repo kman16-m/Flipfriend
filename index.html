@@ -594,10 +594,10 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
    <button data-tool="rect"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/></svg><span>Rectangle</span></button>
    <button data-tool="circle"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button>
   </div>
-  <div class="side-quick-actions">
-   <div class="side-actions-title">QUICK ACTIONS</div>
-   <button type="button" class="side-add-frame" id="sideAddFrame">＋ Add frame</button>
-   <button type="button" class="side-play" id="sidePlay">▶ Play animation</button>
+  <div class="side-quick-actions" style="display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid #e6eaf0!important">
+   <div style="font-size:10px;font-weight:900;letter-spacing:1.1px;color:#8290a8">QUICK ACTIONS</div>
+   <button type="button" id="sideAddFrame" style="display:block!important;width:100%!important;padding:13px 10px!important;background:#e7f8f3!important;color:#087d70!important;border:0!important;border-radius:11px!important;font-weight:850!important">＋ Add frame</button>
+   <button type="button" id="sidePlay" style="display:block!important;width:100%!important;padding:13px 10px!important;background:linear-gradient(135deg,#7464d8,#927be8)!important;color:white!important;border:0!important;border-radius:11px!important;font-weight:850!important">▶ Play animation</button>
   </div>
  </aside>
  <section class="workspace">
