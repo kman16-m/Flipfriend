@@ -338,7 +338,8 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
 #editorMain #stage{display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 #editorMain .canvas-stage-frame{min-width:0}
 
-.library-section{margin:34px auto 42px;max-width:1180px;padding:30px;background:linear-gradient(135deg,#fff 0%,#f4f1ff 52%,#effbf8 100%);border:1px solid #e4e5f4;border-radius:24px;box-shadow:0 12px 35px rgba(48,57,105,.07)}.library-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.library-heading h2{font-size:clamp(25px,3vw,36px);margin:8px 0;color:#293451;letter-spacing:-1px}.library-heading h2 span{color:#7662cb}.library-heading p{margin:0;color:#71809b}.library-refresh{border:1px solid #ddd6ff;background:#fff;color:#6555b5;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}.library-card{background:#fff;border:1px solid #e4e8f3;border-radius:17px;padding:12px;box-shadow:0 5px 16px rgba(43,55,90,.06);min-width:0}.library-thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f7f8fc;border-radius:11px;display:block}.library-card h3{font-size:15px;margin:11px 2px 4px;color:#293451;overflow-wrap:anywhere}.library-meta{font-size:11px;color:#8490a7;margin:0 2px 10px}.library-actions{display:flex;gap:7px}.library-actions button{flex:1;border:0;border-radius:9px;padding:8px 6px;font-size:12px;font-weight:700;cursor:pointer;background:#eeeaff;color:#6555b5}.library-actions button.delete{background:#fff0f0;color:#bd5964}.library-empty{display:none;text-align:center;padding:26px 12px;color:#7b86a0;background:#ffffffa8;border-radius:14px}@media(max-width:600px){.library-section{padding:18px;margin:22px 12px}.library-heading{align-items:flex-start;flex-direction:column}}
+.library-section{margin:34px auto 42px;max-width:1180px;padding:30px;background:linear-gradient(135deg,#fff 0%,#f4f1ff 52%,#effbf8 100%);border:1px solid #e4e5f4;border-radius:24px;box-shadow:0 12px 35px rgba(48,57,105,.07)}.library-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.library-heading h2{font-size:clamp(25px,3vw,36px);margin:8px 0;color:#293451;letter-spacing:-1px}.library-heading h2 span{color:#7662cb}.library-heading p{margin:0;color:#71809b}.library-refresh{border:1px solid #ddd6ff;background:#fff;color:#6555b5;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;max-height:470px;overflow-y:auto;padding:2px 6px 8px 2px;scrollbar-gutter:stable}.library-grid.show-all{max-height:min(72vh,900px)}
+#libraryPage{display:none;max-width:1250px;margin:24px auto;padding:0 18px 40px}#libraryPage .library-grid{max-height:none;overflow:visible}#libraryPage .library-section{margin-top:18px}#libraryPage .library-page-top{display:flex;align-items:center;gap:14px;margin:8px 0 18px}#libraryPage .library-page-top h1{margin:0;color:#293451;font-size:clamp(26px,4vw,38px)}.library-card{background:#fff;border:1px solid #e4e8f3;border-radius:17px;padding:12px;box-shadow:0 5px 16px rgba(43,55,90,.06);min-width:0}.library-thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f7f8fc;border-radius:11px;display:block}.library-card h3{font-size:15px;margin:11px 2px 4px;color:#293451;overflow-wrap:anywhere}.library-meta{font-size:11px;color:#8490a7;margin:0 2px 10px}.library-actions{display:flex;gap:7px}.library-actions button{flex:1;border:0;border-radius:9px;padding:8px 6px;font-size:12px;font-weight:700;cursor:pointer;background:#eeeaff;color:#6555b5}.library-actions button.delete{background:#fff0f0;color:#bd5964}.library-empty{display:none;text-align:center;padding:26px 12px;color:#7b86a0;background:#ffffffa8;border-radius:14px}@media(max-width:600px){.library-section{padding:18px;margin:22px 12px}.library-heading{align-items:flex-start;flex-direction:column}}
 
 
 /* Quick animation controls in the drawing-tools sidebar */
@@ -502,6 +503,17 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
   #editorMain .bottom-control .palette { grid-template-columns:repeat(7,minmax(0,1fr)) !important; }
 }
 
+
+@media(max-width:600px){
+ #puppetModePanel .puppet-layout{grid-template-columns:minmax(0,1fr)!important}
+ #puppetModePanel #puppetStage{max-width:100%}
+}
+
+
+#editorMain .tools #puppetModePanel{width:100%;box-sizing:border-box;overflow:hidden}
+#editorMain .tools #puppetModePanel .puppet-layout{grid-template-columns:minmax(0,1fr)!important}
+#editorMain .tools #puppetModePanel #puppetStage{width:100%!important;height:auto!important}
+
 </style>
 </head>
 <body>
@@ -570,12 +582,13 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
   <article class="home-sample-card sample-rocket"><div class="sample-art"><span class="sample-tag">ADVENTURE</span><canvas id="sampleRocket" width="240" height="180"></canvas></div><div class="sample-card-info"><strong>Rocket Blastoff</strong><p>A rocket zooms up into space.</p><button data-sample="rocket">Open flipbook <span>→</span></button></div></article>
  </div>
 
- <section class="library-section" id="librarySection"><div class="library-heading"><div><div class="home-eyebrow"><span class="home-eyebrow-dot"></span> YOUR PROJECT COLLECTION</div><h2>My <span>Flipbook Library</span></h2><p>Your saved animations, all together in one place.</p></div><button class="library-refresh" id="libraryRefresh">↻ Refresh</button></div><div class="library-grid" id="libraryGrid"></div><p class="library-empty" id="libraryEmpty">Your library is ready! Open an animation and choose <b>Save to Library</b> to keep it here.</p></section><div class="home-inspiration">
+ <section class="library-section" id="librarySection"><div class="library-heading"><div><div class="home-eyebrow"><span class="home-eyebrow-dot"></span> YOUR PROJECT COLLECTION</div><h2>My <span>Flipbook Library</span></h2><p>Your saved animations, all together in one place.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="library-refresh" id="libraryShowAll">Show all →</button><button class="library-refresh" id="libraryRefresh">↻ Refresh</button></div></div><div class="library-grid" id="libraryGrid"></div><p class="library-empty" id="libraryEmpty">Your library is ready! Open an animation and choose <b>Save to Library</b> to keep it here.</p></section><div class="home-inspiration">
   <div class="inspiration-heading"><div class="inspiration-icon">✦</div><div><div class="home-kicker">NEED A LITTLE SPARK?</div><h3>Inspiration Station</h3><p>Pick a creative challenge or let FlipFriend surprise you.</p></div><button id="surpriseIdea"><svg class="ff-icon" aria-hidden="true"><use href="#ff-spark"></use></svg> Surprise me</button></div>
   <div id="ideaSpot" class="home-ideas-grid"></div>
  </div>
  <div class="home-footer"><span class="home-footer-mark">✦</span> Made for big ideas and little frames. <span>Keep creating.</span></div>
 </section>
+<section id="libraryPage"><div class="library-page-top"><button class="library-refresh" id="libraryBack">← Back</button><h1>My Flipbook Library</h1></div></section>
 <section id="characterScreen" style="display:none;max-width:1050px;margin:28px auto;padding:0 18px">
  <div class="panel" style="padding:24px">
   <div class="row between"><div><h2 style="margin:0 0 5px">🧑 Character Creator</h2><div class="small">Make a character, give it a name, and save it for your flipbooks.</div></div><button id="characterHome"><svg class="ff-icon" aria-hidden="true"><use href="#ff-home"></use></svg> Home</button></div>
@@ -746,12 +759,39 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
    <button data-tool="line"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-line"/></svg><span>Line</span></button>
    <button data-tool="rect"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/></svg><span>Rectangle</span></button>
    <button data-tool="circle"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button>
+   <button type="button" id="sidePuppet" class="puppet-tool-button" style="background:#fff1dc;color:#8b5610;border:1px solid #f0d7ae">🧸 Puppet Mode</button>
   </div>
   <div class="side-quick-actions" style="display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid #e6eaf0!important">
    <div style="font-size:10px;font-weight:900;letter-spacing:1.1px;color:#8290a8">QUICK ACTIONS</div>
    <button type="button" id="sideAddFrame" style="display:block!important;width:100%!important;padding:13px 10px!important;background:#e7f8f3!important;color:#087d70!important;border:0!important;border-radius:11px!important;font-weight:850!important">＋ Add frame</button>
    <button type="button" id="sidePlay" style="display:block!important;width:100%!important;padding:13px 10px!important;background:linear-gradient(135deg,#7464d8,#927be8)!important;color:white!important;border:0!important;border-radius:11px!important;font-weight:850!important">▶ Play animation</button>
   </div>
+  <div class="puppet-inline-panel" id="puppetModePanel" style="margin-top:12px;display:none;padding:10px;border-top:1px solid #e5e9f2">
+   <div class="row between"><div><b>🧸 Puppet Animator</b><div class="small">Cut your drawing into pieces, then move and rotate each piece.</div></div></div>
+   <div class="small" style="margin:8px 0">Analyze the pixels in your drawing to estimate shoulder, elbow, wrist, hip, knee and ankle positions. Then adjust the blue dots.</div>
+   <button type="button" id="puppetAutoJoints" class="primary" style="width:100%">✨ Analyze drawing & add joints</button>
+   <details style="margin-top:8px"><summary class="small">Optional: cut body parts out manually</summary><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+    <input id="puppetPartName" type="text" value="Arm" aria-label="Part name" style="min-width:90px;flex:1">
+    <button type="button" id="puppetSelectArea">▧ Select area</button>
+    <button type="button" id="puppetCutPart" class="primary" disabled>✂ Cut part</button>
+   </div></details>
+   <div class="small" style="margin:7px 0">For movable cut-out pieces, you can still use the optional cut-out controls below.</div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0">
+    <button type="button" id="puppetLineRig" class="primary">✍️ Trace a line to rig</button>
+    <button type="button" id="puppetLineDone">Finish line</button>
+    <button type="button" id="puppetLineClear">Clear line rig</button>
+   </div>
+   <div class="small">For a simple line or stick figure: tap Add connected line joints, then drag along the existing line to trace it. Drag a point to move the connected line. Use this on a clean canvas or erase the old line first.</div>
+   <button type="button" id="puppetSetPivot">📍 Set joint pivot</button>
+   <div class="small">Select a cut-out piece, tap Set joint pivot, then tap where its shoulder, elbow, hip, or knee should be. Rotate around that point.</div>
+   <label for="puppetRotate">Rotate selected piece around its joint</label>
+   <input id="puppetRotate" type="range" min="-180" max="180" value="0" style="width:100%">
+   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+    <button type="button" id="puppetReset">↺ Reset pieces</button>
+    <button type="button" id="puppetAddFrame" class="primary">＋ Add pose to animation</button>
+   </div>
+   <div class="small" id="puppetStatus" style="margin-top:6px">Your drawing will stay on the main canvas. Cut out each piece to animate it.</div>
+  </div></div>
  </aside>
  <section class="workspace">
   <div class="panel">
@@ -759,6 +799,7 @@ header #saveBtn{background:linear-gradient(135deg,#17b9a4,#2699c7);border-color:
    <div class="timeline" id="timeline" style="margin-top:12px"></div>
    <div class="row"><button id="duplicateBtn">▣ Duplicate</button><button id="deleteBtn">🗑 Delete</button><button id="prevBtn">← Previous</button><button id="nextBtn">Next →</button></div>
   </div>
+
   <div class="panel canvas-panel">
    <div class="canvas-project-bar">
     <div class="topline"><div><label>PROJECT NAME</label><br><input id="projectName" value="My first animation" maxlength="60"></div><div class="canvas-size-pill"><span class="canvas-live-dot"></span> 640 × 360 <span class="canvas-pill-divider"></span><b id="frameCount">1 frame</b></div></div>
@@ -959,6 +1000,7 @@ async function loadLibraryProject(index){const d=readFlipbookLibrary()[index];if
 function downloadLibraryProject(index){const d=readFlipbookLibrary()[index];if(!d)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.href=url;a.download=((d.name||'Flipbook').replace(/[^a-z0-9_-]/gi,'-'))+'.flipfriend';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 $('saveLibraryBtn').onclick=()=>{const d=project();d.savedAt=Date.now();const items=readFlipbookLibrary(),existing=items.findIndex(x=>x.name===d.name);if(existing>=0){if(!confirm('A flipbook with this name is already saved. Replace it?'))return;items.splice(existing,1)}items.push(d);if(writeFlipbookLibrary(items)){renderFlipbookLibrary();say('Saved to your Flipbook Library!')}};
 $('libraryRefresh').onclick=renderFlipbookLibrary;
+const libraryHomeParent=$('librarySection').parentNode,libraryHomeNext=$('librarySection').nextSibling;function showLibraryPage(){stop();$('homeScreen').style.display='none';$('editorMain').style.display='none';$('characterScreen').style.display='none';$('backgroundScreen').style.display='none';$('effectsScreen').style.display='none';$('proScreen').style.display='none';$('libraryPage').style.display='block';$('libraryPage').appendChild($('librarySection'));renderFlipbookLibrary();window.scrollTo(0,0)}function hideLibraryPage(){$('libraryPage').style.display='none';if(libraryHomeNext)libraryHomeParent.insertBefore($('librarySection'),libraryHomeNext);else libraryHomeParent.appendChild($('librarySection'));$('homeScreen').style.display='block';window.scrollTo(0,0)}$('libraryShowAll').onclick=showLibraryPage;$('libraryBack').onclick=hideLibraryPage;
 
 const AUTO_SAVE_KEY='flipfriend_autosave_v1';
 let autoSaveTimer=null;
@@ -1362,7 +1404,7 @@ $('previewEffect').onclick=()=>{renderEffectPreview();let c=$('effectPreview'),g
 
 function showBackgroundMaker(){$('homeScreen').style.display='none';$('editorMain').style.display='none';$('characterScreen').style.display='none';$('backgroundScreen').style.display='block';updateBackgroundPreview()}
 
-function showHome(){if(typeof cameraStop==='function')cameraStop();stop();renderFlipbookLibrary();$('editorMain').style.display='none';$('characterScreen').style.display='none';$('backgroundScreen').style.display='none';$('effectsScreen').style.display='none';$('proScreen').style.display='none';$('homeScreen').style.display='block'}
+function showHome(){if(typeof cameraStop==='function')cameraStop();stop();if($('librarySection').parentNode===$('libraryPage')){if(libraryHomeNext)libraryHomeParent.insertBefore($('librarySection'),libraryHomeNext);else libraryHomeParent.appendChild($('librarySection'))}$('libraryPage').style.display='none';renderFlipbookLibrary();$('editorMain').style.display='none';$('characterScreen').style.display='none';$('backgroundScreen').style.display='none';$('effectsScreen').style.display='none';$('proScreen').style.display='none';$('homeScreen').style.display='block'}
 function showEditor(){ if(typeof cameraStop==='function')cameraStop();$('homeScreen').style.display='none';$('characterScreen').style.display='none';$('backgroundScreen').style.display='none';$('effectsScreen').style.display='none';$('proScreen').style.display='none';$('editorMain').style.display='grid'}
 $('homeBtn').onclick=showHome;
 $('backToEditor').onclick=()=>{showEditor();say('Ready to create!')};
@@ -1372,6 +1414,85 @@ const restored=await restoreAutoSave();
 refresh();
 renderFlipbookLibrary();
 if(restored)say('Welcome back! Your last animation was restored.');
+})();
+</script>
+<script>
+(()=>{
+ const button=document.getElementById('sidePuppet'),panel=document.getElementById('puppetModePanel'),stage=document.getElementById('stage');
+ if(!button||!panel||!stage)return;
+ const ctx=stage.getContext('2d'),status=document.getElementById('puppetStatus');
+ const traceBtn=document.getElementById('puppetLineRig'),doneBtn=document.getElementById('puppetLineDone'),clearBtn=document.getElementById('puppetLineClear');
+ let active=false, tracing=false, pointer=null, base=null, points=[], paths=[], current=null, selected=-1;
+ const pos=e=>{const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)*stage.width/r.width,y:(e.clientY-r.top)*stage.height/r.height}};
+ const clone=c=>{const n=document.createElement('canvas');n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);return n};
+ function redraw(){
+  if(!base)return;
+  ctx.clearRect(0,0,stage.width,stage.height);ctx.drawImage(base,0,0);
+  for(const path of paths){
+   if(path.points.length<2)continue;
+   ctx.save();ctx.strokeStyle=path.color;ctx.lineWidth=path.width;ctx.lineCap='round';ctx.lineJoin='round';
+   ctx.beginPath();ctx.moveTo(path.points[0].x,path.points[0].y);
+   // Smooth Catmull-Rom-like quadratic path through all control points.
+   for(let i=1;i<path.points.length-1;i++){
+    const p=path.points[i],n=path.points[i+1],mx=(p.x+n.x)/2,my=(p.y+n.y)/2;
+    ctx.quadraticCurveTo(p.x,p.y,mx,my);
+   }
+   const last=path.points[path.points.length-1];ctx.lineTo(last.x,last.y);ctx.stroke();ctx.restore();
+   ctx.save();path.points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle=i===selected?'#ffb020':'#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#1677ff';ctx.stroke()});ctx.restore();
+  }
+ }
+ function setMode(on){
+  active=on;panel.style.display=on?'block':'none';button.textContent=on?'✕ Close Puppet Mode':'🧸 Puppet Mode';
+  if(on){base=clone(stage);paths=[];current=null;selected=-1;tracing=false;redraw();status.textContent='Tap Trace a line to rig, then drag over a line on your drawing.'}
+  else{if(typeof window.render==='function')window.render();else if(base)ctx.drawImage(base,0,0)}
+ }
+ button.addEventListener('click',()=>setMode(!active));
+ traceBtn.addEventListener('click',()=>{tracing=true;current=null;status.textContent='Drag directly over one line from one end to the other. Release when done.'});
+ doneBtn.addEventListener('click',()=>{tracing=false;status.textContent='Rig ready. Drag any blue point; the connected stroke will redraw through the moved point.'});
+ clearBtn.addEventListener('click',()=>{paths=[];current=null;selected=-1;redraw();status.textContent='Rig cleared. Your original drawing is still underneath.'});
+ stage.addEventListener('pointerdown',e=>{
+  if(!active)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const p=pos(e);pointer=e.pointerId;
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  if(tracing){
+   const d=ctx.getImageData(Math.round(p.x),Math.round(p.y),1,1).data;
+   const color=`rgb(${d[0]},${d[1]},${d[2]})`;
+   current={points:[p],color,width:8};paths.push(current);selected=paths.length-1;
+   // Store the unmodified base for clean redraw; erase traced original only when stroke is finished.
+   return;
+  }
+  let best=null,bd=22;
+  paths.forEach((path,pi)=>path.points.forEach((q,qi)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best={pi,qi}}}));
+  if(best){selected=best.pi;pointer={id:e.pointerId,pi:best.pi,qi:best.qi};redraw()}
+  else status.textContent='Tap Trace a line to rig, then trace directly over a line.';
+ },true);
+ stage.addEventListener('pointermove',e=>{
+  if(!active||!pointer)return;
+  e.preventDefault();e.stopImmediatePropagation();const p=pos(e);
+  if(tracing&&current){const last=current.points[current.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>7){current.points.push(p);redraw()}}
+  else if(typeof pointer==='object'&&pointer.id===e.pointerId){const q=paths[pointer.pi].points[pointer.qi];q.x=p.x;q.y=p.y;redraw()}
+ },true);
+ const end=e=>{
+  if(!active||!pointer||((typeof pointer==='number'?pointer:pointer.id)!==e.pointerId))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(tracing&&current){
+   // Remove original stroke beneath the traced vector path with a broad white rounded stroke.
+   ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=24;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+   current.points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();ctx.restore();
+   // Commit the erased canvas as the clean background, then draw the vector rig on top.
+   base=clone(stage);tracing=false;status.textContent='Line traced. Drag a blue point to move the connected line.';
+   current=null;redraw();
+  }
+  pointer=null;
+ };
+ stage.addEventListener('pointerup',end,true);stage.addEventListener('pointercancel',end,true);
+ document.getElementById('puppetReset')?.addEventListener('click',()=>{if(base){paths=[];current=null;selected=-1;redraw();status.textContent='Rig cleared.'}});
+ document.getElementById('puppetAddFrame')?.addEventListener('click',()=>{
+  if(!active)return;redraw();document.getElementById('addBtn')?.click();
+  if(typeof frames!=='undefined'&&typeof idx!=='undefined'&&frames[idx]){frames[idx]=clone(stage);if(typeof refresh==='function')refresh()}
+  status.textContent='Pose added as an animation frame.';
+ });
 })();
 </script>
 </body>
